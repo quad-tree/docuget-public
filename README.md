@@ -1,8 +1,8 @@
 # docuget-public
 
 Public shared assets for the Docuget platform — SQL migrations, database
-bootstrap scripts, SAT catalogs, and JSON schemas that need to be
-fetched without authentication by the CLI, workers, and imprint builds.
+bootstrap scripts, SAT catalogs, and JSON schemas that need to be fetched
+without authentication by the CLI, workers, and imprint builds.
 
 ## Contents
 
@@ -10,11 +10,11 @@ fetched without authentication by the CLI, workers, and imprint builds.
 
 Database bootstrap files. Applied in order by `docuget video init-db`:
 
-| File | Purpose |
-|------|---------|
-| `prelude.sql` | Core PL/pgSQL functions (`typeid_generate_text`, etc.). Must be applied **before** `prisma db push` or any migration. |
-| `042_video_index.sql` | Video Index Pipeline tables: `video_source`, `video_transcript`, `video_segment`, `video_assembly` with multi-language FTS. |
-| `grants/worker_role.sql` | Creates the `worker` database role and grants permissions on video tables. Edit the password before running. |
+| File                     | Purpose                                                                                                                     |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `prelude.sql`            | Core PL/pgSQL functions (`typeid_generate_text`, etc.). Must be applied **before** `prisma db push` or any migration.       |
+| `042_video_index.sql`    | Video Index Pipeline tables: `video_source`, `video_transcript`, `video_segment`, `video_assembly` with multi-language FTS. |
+| `grants/worker_role.sql` | Creates the `worker` database role and grants permissions on video tables. Edit the password before running.                |
 
 ### Bootstrap a new database
 
@@ -38,6 +38,7 @@ docuget video init-db --database-url=$DATABASE_URL
 ### `catalogs/` (planned)
 
 SAT catalog files for Mexican electronic invoicing:
+
 - Frequently-used product/service codes
 - Regimen fiscal catalog
 - Uso CFDI catalog
@@ -45,6 +46,7 @@ SAT catalog files for Mexican electronic invoicing:
 ### `schemas/` (planned)
 
 JSON schemas for validation:
+
 - Video pack manifest
 - EDL (Edit Decision List)
 - Imprint manifest
